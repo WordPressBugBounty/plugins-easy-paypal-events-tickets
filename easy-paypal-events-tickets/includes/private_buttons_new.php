@@ -366,21 +366,21 @@ global $current_user;
 								1 - Name: </td><td><input type="text" name="wpeevent_button_name_a" value="<?php if(isset($_POST['wpeevent_button_name_a'])) { echo esc_attr($_POST['wpeevent_button_name_a']); } ?>" style="width:94px;">
 								Price: <input style="width:57px;" type="text" name="wpeevent_button_price_a" value="<?php if(isset($_POST['wpeevent_button_price_a'])) { echo esc_attr($_POST['wpeevent_button_price_a']); } ?>">
 								ID: <input style="width:45px;" type="text" name="wpeevent_button_id_a" value="<?php if(isset($_POST['wpeevent_button_id_a'])) { echo esc_attr($_POST['wpeevent_button_id_a']); } ?>">
-								Quantity: <input style="width:45px;" type="text" name="wpeevent_button_qty_a" value="<?php if(isset($_POST['wpeevent_button_qty_a'])) { echo esc_attr($_POST['wpeevent_button_qty_a']); } ?>">
+								Quantity: <input style="width:80px;" type="text" name="wpeevent_button_qty_a" value="<?php if(isset($_POST['wpeevent_button_qty_a'])) { echo esc_attr($_POST['wpeevent_button_qty_a']); } ?>">
 								Description: <input style="width:200px;" type="text" name="wpeevent_button_desc_a" value="<?php if(isset($_POST['wpeevent_button_desc_a'])) { echo esc_attr($_POST['wpeevent_button_desc_a']); } ?>">
 								</td><td> Name & Price are required.</td></tr><tr><td>
 								
 								2  - Name: </td><td><input type="text" name="wpeevent_button_name_b" value="<?php if(isset($_POST['wpeevent_button_name_b'])) { echo esc_attr($_POST['wpeevent_button_name_b']); } ?>" style="width:94px;">
 								Price: <input style="width:57px;" type="text" name="wpeevent_button_price_b" value="<?php if(isset($_POST['wpeevent_button_price_b'])) { echo esc_attr($_POST['wpeevent_button_price_b']); } ?>">
 								ID: <input style="width:45px;" type="text" name="wpeevent_button_id_b" value="<?php if(isset($_POST['wpeevent_button_id_b'])) { echo esc_attr($_POST['wpeevent_button_id_b']); } ?>">
-								Quantity: <input style="width:45px;" type="text" name="wpeevent_button_qty_b" value="<?php if(isset($_POST['wpeevent_button_qty_b'])) { echo esc_attr($_POST['wpeevent_button_qty_b']); } ?>">
+								Quantity: <input style="width:80px;" type="text" name="wpeevent_button_qty_b" value="<?php if(isset($_POST['wpeevent_button_qty_b'])) { echo esc_attr($_POST['wpeevent_button_qty_b']); } ?>">
 								Description: <input style="width:200px;" type="text" name="wpeevent_button_desc_b" value="<?php if(isset($_POST['wpeevent_button_desc_b'])) { echo esc_attr($_POST['wpeevent_button_desc_b']); } ?>">
 								</td><td> Optional </td></tr><tr><td>
 								
 								3  - Name: </td><td><input type="text" name="wpeevent_button_name_c" value="<?php if(isset($_POST['wpeevent_button_name_c'])) { echo esc_attr($_POST['wpeevent_button_name_c']); } ?>" style="width:94px;">
 								Price: <input style="width:57px;" type="text" name="wpeevent_button_price_c" value="<?php if(isset($_POST['wpeevent_button_price_c'])) { echo esc_attr($_POST['wpeevent_button_price_c']); } ?>">
 								ID: <input style="width:45px;" type="text" name="wpeevent_button_id_c" value="<?php if(isset($_POST['wpeevent_button_id_c'])) { echo esc_attr($_POST['wpeevent_button_id_c']); } ?>">
-								Quantity: <input style="width:45px;" type="text" name="wpeevent_button_qty_c" value="<?php if(isset($_POST['wpeevent_button_qty_c'])) { echo esc_attr($_POST['wpeevent_button_qty_c']); } ?>">
+								Quantity: <input style="width:80px;" type="text" name="wpeevent_button_qty_c" value="<?php if(isset($_POST['wpeevent_button_qty_c'])) { echo esc_attr($_POST['wpeevent_button_qty_c']); } ?>">
 								Description: <input style="width:200px;" type="text" name="wpeevent_button_desc_c" value="<?php if(isset($_POST['wpeevent_button_desc_c'])) { echo esc_attr($_POST['wpeevent_button_desc_c']); } ?>">
 								</td><td> Optional </td></tr><tr><td>
 

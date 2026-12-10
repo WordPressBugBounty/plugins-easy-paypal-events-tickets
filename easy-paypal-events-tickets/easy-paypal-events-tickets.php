@@ -10,7 +10,7 @@ Tags: PayPal, Events, Tickets, PayPal Buttons, eCommerce
 Author: Scott Paterson
 Author URI: https://wpplugin.org
 License: GPL2
-Version: 1.4.2
+Version: 1.4.3
 Text Domain: easy-paypal-events-tickets
 */
 
@@ -36,86 +36,104 @@ Text Domain: easy-paypal-events-tickets
 // shortcode 		  = wpeevent
 // event post type	  = wpplugin_event
 // button post type	  = wpplugin_evt_button
-$plugin_basename = plugin_basename(__FILE__);
 
 
-//// plugin functions
-wpeevent_wpeasyevents::init_wpeeventwpeasyevents();
-
-class wpeevent_wpeasyevents {
-	public static function init_wpeeventwpeasyevents() {
-	register_deactivation_hook( __FILE__, array( __CLASS__, "wpeevent_deactivate" ));
-	register_uninstall_hook( __FILE__, array( __CLASS__, "wpeevent_uninstall" ));
-	
-	$admin_email = get_option( 'admin_email' );
-
-	$wpeevent_settingsoptions = array(
-		'currency'    				=> '25'
-		,'language'    				=> '3'
-		,'liveaccount'    			=> ''
-		,'sandboxaccount'    		=> ''
-		,'mode'    					=> '2'
-		,'show_currency'    		=> '0'
-		,'size'    					=> '2'
-		,'opens'    				=> '2'
-		,'no_note'    				=> '1'
-		,'no_shipping'    			=> '1'
-		,'admin_email_template'		=> 'You have received an order from {payer_email} <br /><br /> You Sold: <br /> {sold_table} <br /> Payment Total - {txn_total} <br /> PayPal ID: {txn_id}'
-		,'customer_email_template'	=> 'Thank you for your purchase. Your order is now complete. <br /><br /> <strong>Your ticket details:</strong><br /> {sold_table} <br /> <strong>Payment Total</strong> - {txn_total} <br /> <strong> QR Code:</strong> - {qr_code}'
-		,'admin_subject'			=> 'New Customer Order - #{order_num}'
-		,'customer_subject'			=> 'Order Complete - #{order_num}'
-		,'cancel'    				=> ''
-		,'return'    				=> ''
-		,'note'    					=> '1'
-		,'upload_image'    			=> ''
-		,'send_admin_email'			=> '1'
-		,'admin_from'				=> 'WordPress'
-		,'admin_email'				=> $admin_email
-		,'admin_cc_email'			=> ''
-		,'send_customer_email'		=> '1'
-	);
-
-	add_option("wpeevent_settingsoptions", $wpeevent_settingsoptions);
-	}
-	
-	static function wpeevent_deactivate() {
-		delete_option("wpeevent_notice_shown");
-	}
-
-	static function wpeevent_uninstall() {
-	}
+// empty function used by pro version to check if free version is installed
+function wpeevent_free() {
 }
 
-//// plugin includes
+// check if the pro version is active (older versions of it don't have wpeevent_pro, so also check for the class) - if so, don't load this version
+if (function_exists('wpeevent_pro') || class_exists('wpeevent_wpeasyevents', false)) {
 
-// private settings page
-include_once ('includes/private_functions.php');
+	// this version is being activated, so deactivate the pro version. only while activating, as wordpress also loads this file when deleting it
+	if (defined('WP_SANDBOX_SCRAPING') && WP_SANDBOX_SCRAPING) {
+		deactivate_plugins('easy-paypal-events-pro/easy-paypal-events-pro.php');
+	}
 
-// private button inserter
-include_once ('includes/private_button_inserter.php');
+} else {
 
-// private orders page
-include_once ('includes/private_orders.php');
+	$plugin_basename = plugin_basename(__FILE__);
 
-// private buttons page
-include_once ('includes/private_buttons.php');
 
-// private settings page
-include_once ('includes/private_settings.php');
+	//// plugin functions
+	class wpeevent_wpeasyevents {
+		public static function init_wpeeventwpeasyevents() {
+		register_deactivation_hook( __FILE__, array( __CLASS__, "wpeevent_deactivate" ));
+		register_uninstall_hook( __FILE__, array( __CLASS__, "wpeevent_uninstall" ));
+	
+		$admin_email = get_option( 'admin_email' );
 
-// public shortcode
-include_once ('includes/public_shortcode.php');
+		$wpeevent_settingsoptions = array(
+			'currency'    				=> '25'
+			,'language'    				=> '3'
+			,'liveaccount'    			=> ''
+			,'sandboxaccount'    		=> ''
+			,'mode'    					=> '2'
+			,'show_currency'    		=> '0'
+			,'size'    					=> '2'
+			,'opens'    				=> '2'
+			,'no_note'    				=> '1'
+			,'no_shipping'    			=> '1'
+			,'admin_email_template'		=> 'You have received an order from {payer_email} <br /><br /> You Sold: <br /> {sold_table} <br /> Payment Total - {txn_total} <br /> PayPal ID: {txn_id}'
+			,'customer_email_template'	=> 'Thank you for your purchase. Your order is now complete. <br /><br /> <strong>Your ticket details:</strong><br /> {sold_table} <br /> <strong>Payment Total</strong> - {txn_total} <br /> <strong> QR Code:</strong> - {qr_code}'
+			,'admin_subject'			=> 'New Customer Order - #{order_num}'
+			,'customer_subject'			=> 'Order Complete - #{order_num}'
+			,'cancel'    				=> ''
+			,'return'    				=> ''
+			,'note'    					=> '1'
+			,'upload_image'    			=> ''
+			,'send_admin_email'			=> '1'
+			,'admin_from'				=> 'WordPress'
+			,'admin_email'				=> $admin_email
+			,'admin_cc_email'			=> ''
+			,'send_customer_email'		=> '1'
+		);
 
-// private filters
-include_once ('includes/private_filters.php');
+		add_option("wpeevent_settingsoptions", $wpeevent_settingsoptions);
+		}
+	
+		static function wpeevent_deactivate() {
+			delete_option("wpeevent_notice_shown");
+		}
 
-// public redirect
-include_once ('includes/public_redirect.php');
+		static function wpeevent_uninstall() {
+		}
+	}
 
-// public ipn
-include_once ('includes/public_ipn.php');
+	wpeevent_wpeasyevents::init_wpeeventwpeasyevents();
 
-// public qr
-include_once ('includes/public_scan_qr.php');
+	//// plugin includes
+
+	// private settings page
+	include_once ('includes/private_functions.php');
+
+	// private button inserter
+	include_once ('includes/private_button_inserter.php');
+
+	// private orders page
+	include_once ('includes/private_orders.php');
+
+	// private buttons page
+	include_once ('includes/private_buttons.php');
+
+	// private settings page
+	include_once ('includes/private_settings.php');
+
+	// public shortcode
+	include_once ('includes/public_shortcode.php');
+
+	// private filters
+	include_once ('includes/private_filters.php');
+
+	// public redirect
+	include_once ('includes/public_redirect.php');
+
+	// public ipn
+	include_once ('includes/public_ipn.php');
+
+	// public qr
+	include_once ('includes/public_scan_qr.php');
+
+}
 
 ?>

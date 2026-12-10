@@ -393,21 +393,21 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 								1 - Name: </td><td><input type="text" name="wpeevent_button_name_a" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_name_a',true)); ?>" style="width:94px;">
 								Price: <input style="width:57px;" type="text" name="wpeevent_button_price_a" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_price_a',true)); ?>">
 								ID: <input style="width:45px;" type="text" name="wpeevent_button_id_a" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_id_a',true)); ?>">
-								Quantity: <input style="width:45px;" type="text" name="wpeevent_button_qty_a" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_qty_a',true)); ?>">
+								Quantity: <input style="width:80px;" type="text" name="wpeevent_button_qty_a" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_qty_a',true)); ?>">
 								Description: <input style="width:200px;" type="text" name="wpeevent_button_desc_a" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_desc_a',true)); ?>">
 								</td><td> Name & Price are required.</td></tr><tr><td>
 								
 								2  - Name: </td><td><input type="text" name="wpeevent_button_name_b" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_name_b',true)); ?>" style="width:94px;">
 								Price: <input style="width:57px;" type="text" name="wpeevent_button_price_b" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_price_b',true)); ?>">
 								ID: <input style="width:45px;" type="text" name="wpeevent_button_id_b" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_id_b',true)); ?>">
-								Quantity: <input style="width:45px;" type="text" name="wpeevent_button_qty_b" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_qty_b',true)); ?>">
+								Quantity: <input style="width:80px;" type="text" name="wpeevent_button_qty_b" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_qty_b',true)); ?>">
 								Description: <input style="width:200px;" type="text" name="wpeevent_button_desc_b" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_desc_b',true)); ?>">
 								</td><td> Optional</td></tr><tr><td>
 								
 								3  - Name: </td><td><input type="text" name="wpeevent_button_name_c" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_name_c',true)); ?>" style="width:94px;">
 								Price: <input style="width:57px;" type="text" name="wpeevent_button_price_c" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_price_c',true)); ?>">
 								ID: <input style="width:45px;" type="text" name="wpeevent_button_id_c" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_id_c',true)); ?>">
-								Quantity: <input style="width:45px;" type="text" name="wpeevent_button_qty_c" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_qty_c',true)); ?>">
+								Quantity: <input style="width:80px;" type="text" name="wpeevent_button_qty_c" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_qty_c',true)); ?>">
 								Description: <input style="width:200px;" type="text" name="wpeevent_button_desc_c" value="<?php echo esc_attr(get_post_meta($post_id,'wpeevent_button_desc_c',true)); ?>">
 								</td><td> Optional</td></tr><tr><td>
 								
