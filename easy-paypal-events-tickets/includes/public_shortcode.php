@@ -43,11 +43,12 @@ function wpeevent_options($atts) {
 	$wpeevent_button_id_d = get_post_meta($post_id,'wpeevent_button_id_d',true);
 	$wpeevent_button_id_e = get_post_meta($post_id,'wpeevent_button_id_e',true);
 	
-	$wpeevent_button_qty_a = get_post_meta($post_id,'wpeevent_button_qty_a',true);
-	$wpeevent_button_qty_b = get_post_meta($post_id,'wpeevent_button_qty_b',true);
-	$wpeevent_button_qty_c = get_post_meta($post_id,'wpeevent_button_qty_c',true);
-	$wpeevent_button_qty_d = get_post_meta($post_id,'wpeevent_button_qty_d',true);
-	$wpeevent_button_qty_e = get_post_meta($post_id,'wpeevent_button_qty_e',true);
+	// whole numbers only - the dropdowns below count up to these
+	$wpeevent_button_qty_a = intval(get_post_meta($post_id,'wpeevent_button_qty_a',true));
+	$wpeevent_button_qty_b = intval(get_post_meta($post_id,'wpeevent_button_qty_b',true));
+	$wpeevent_button_qty_c = intval(get_post_meta($post_id,'wpeevent_button_qty_c',true));
+	$wpeevent_button_qty_d = intval(get_post_meta($post_id,'wpeevent_button_qty_d',true));
+	$wpeevent_button_qty_e = intval(get_post_meta($post_id,'wpeevent_button_qty_e',true));
 	
 	$wpeevent_button_desc_a = get_post_meta($post_id,'wpeevent_button_desc_a',true);
 	$wpeevent_button_desc_b = get_post_meta($post_id,'wpeevent_button_desc_b',true);
@@ -374,7 +375,7 @@ function wpeevent_options($atts) {
 	if (empty($atts['align'])) { $alignment = ""; }
 	
 	// sold out text
-	$sold_out_text = $wpeevent_button_qty_e = get_post_meta($post_id,'wpeevent_button_sold_out',true);
+	$sold_out_text = get_post_meta($post_id,'wpeevent_button_sold_out',true);
 	
 	// notify url
 	$notify_url = get_admin_url() . "admin-post.php?action=add_wpeevent_button_ipn";

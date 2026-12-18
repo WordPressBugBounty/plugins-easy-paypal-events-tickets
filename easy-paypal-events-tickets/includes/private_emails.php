@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 			$headers[] = 'From: '. $admin_from .' <'. $admin_email_wp .'>' . "\r\n";
 			$headers[] = "Content-type: text/html" ;
 			
-			 if ($send_admin_email_test == "1") {
+			 if (isset($send_admin_email_test) && $send_admin_email_test == "1") {
 				$payer_email = "test@example.com";
 				$item_name = "<table width='400px'><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>#1 </td><td width='120px'>Name:</td><td>test</td></tr><tr><td></td><td>Quantity:</td><td>1</td></tr><tr><td></td><td>Price:</td><td>2.21</td></tr><tr><td></td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>#2 </td><td width='120px'>Name:</td><td>test2</td></tr><tr><td></td><td>Quantity:</td><td>2</td></tr><tr><td></td><td>Price:</td><td>2.00</td></tr><tr><td></td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>#3 </td><td width='120px'>Name:</td><td>test3</td></tr><tr><td></td><td>Quantity:</td><td>3</td></tr><tr><td></td><td>Price:</td><td>12.00</td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr></tr></table>";
 				$payment_amount = "50.00";
@@ -91,7 +91,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 			$admin_from = $valuea['admin_from'];
 			$admin_email = get_bloginfo('admin_email');
 			
-			 if ($send_customer_email_test == "1") {
+			 if (isset($send_customer_email_test) && $send_customer_email_test == "1") {
 				$payer_email = $valuea['admin_email'];
 				$item_name = "<table width='400px'><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>#1 </td><td width='120px'>Name:</td><td>test</td></tr><tr><td></td><td>Quantity:</td><td>1</td></tr><tr><td></td><td>Price:</td><td>2.21</td></tr><tr><td></td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>#2 </td><td width='120px'>Name:</td><td>test2</td></tr><tr><td></td><td>Quantity:</td><td>2</td></tr><tr><td></td><td>Price:</td><td>2.00</td></tr><tr><td></td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr><td width='30px'>#3 </td><td width='120px'>Name:</td><td>test3</td></tr><tr><td></td><td>Quantity:</td><td>3</td></tr><tr><td></td><td>Price:</td><td>12.00</td></tr><tr><td colspan='3' style='border-top:1px dashed #888;'></td></tr><tr></tr></table>";
 				$payment_amount = "50.00";

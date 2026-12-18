@@ -6,7 +6,7 @@ Author URI: https://wpplugin.org
 Requires at least: 3.5
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,9 +96,15 @@ Yes, there is no limit to the amount you can put on one post / page, or your ent
 
 == Changelog ==
 
+= 1.4.5 =
+* 12/17/26
+* Fix - Fatal error on some event pages.
+
 = 1.4.4 =
-* 12/10/26
+* 12/17/26
 * Security - Orders page security issue fixed.
+* Fix - PHP warnings on the orders page.
+* Update - Cleaner Orders table and View Order page.
 
 = 1.4.3 =
 * 12/9/26
