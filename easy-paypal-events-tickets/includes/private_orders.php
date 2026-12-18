@@ -605,7 +605,13 @@ function wpeevent_plugin_orders() {
 	
 	// admin orders page delete order
 	if (isset($_GET['action']) && $_GET['action'] == "delete" || isset($_GET['action2']) && $_GET['action2'] == "delete") {
-		
+
+		// security check
+		if (!current_user_can('manage_options')) {
+			wp_die('You do not have permission to do this.');
+		}
+		check_admin_referer('bulk-orders');
+
 		if ($_GET['inline'] == "true") {
 			$post_id = array(intval($_GET['order']));
 		} else {
@@ -617,11 +623,12 @@ function wpeevent_plugin_orders() {
 		}
 		
 		foreach ($post_id as $to_delete) {
-			if (!$to_delete) {
-				echo'<script>window.location="?page=wpeevent_buttons&message=error"; </script>';
+			// only orders can be deleted here
+			if (!$to_delete || get_post_type($to_delete) != 'wpplugin_event') {
+				echo'<script>window.location="?page=wpeevent_menu&message=error"; </script>';
 				exit;
 			}
-			
+
 			wp_delete_post($to_delete,1);
 			delete_post_meta($to_delete,'wpeevent_button_item_number');
 			delete_post_meta($to_delete,'wpeevent_button_payment_status');
